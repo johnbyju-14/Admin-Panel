@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games Page – Architecture</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    p { color: #666; font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .mermaid { display: flex; justify-content: center; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Games Page – Architecture</h1>
+  <p>From <code>docs/games/games_page_api.md</code>. Open this file in a browser to see the diagram.</p>
+  <div class="mermaid">
+flowchart LR
+  subgraph gamesPage [Games Page]
+    CreateGameForm[CreateGameForm]
+    GamesListWithBoost[GamesListWithBoost]
+    BoostedPreview[Boosted Preview]
+  end
+  subgraph apiLayer [API Layer]
+    questApi[quest-api.ts]
+  end
+  CreateGameForm -->|create/update| questApi
+  GamesListWithBoost -->|list/boost/delete/edit| questApi
+  BoostedPreview -->|boosted list| questApi
+  questApi --> apiHelper[api-helper]
+  </div>
+  <script>mermaid.initialize({ startOnLoad: true });</script>
+</body>
+</html>
